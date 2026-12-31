@@ -1,0 +1,21 @@
+text:
+  length: [4, 8]
+  charset: alnum
+  case_sensitive: false
+image:
+  width: 192
+  height: 64
+  color: true
+style:
+  font_per_char: true
+  font_size: [24, 44]
+  rotation: 25
+  spacing: -0.1
+  spacing_jitter: 0.15
+  vertical_jitter: 0.15
+  char_colors: random
+  backgrounds: [plain, gradient]
+  dots: 60
+  lines: 2
+  blur: 0.8
+seed: 0
