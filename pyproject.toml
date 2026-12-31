@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "captcha-ocr"
+version = "0.1.0"
+description = "Lightweight text-captcha recognition: configurable data generator, baselines and small models."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pillow",
+    "pyyaml",
+    "torch",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
