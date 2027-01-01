@@ -100,3 +100,14 @@ def test_folder_dataset(tmp_path):
         w.writerows(rows)
     ds = FolderDataset(tmp_path)
     assert len(ds) == 2 and ds[1][1] == "zz9" and ds[0][0].size == (10, 5)
+
+
+def test_segment_baseline_smoke():
+    from captcha_ocr.segment_baseline import SegmentBaseline
+
+    gen = make_generator(length=[4, 4], charset="digits")
+    train, test = GeneratedDataset(gen, 150), GeneratedDataset(gen, 20, start=1000)
+    model = SegmentBaseline("knn").fit(train)
+    assert model.aligned_fraction > 0.3
+    preds = model.predict([test[i][0] for i in range(len(test))])
+    assert len(preds) == 20 and all(isinstance(p, str) for p in preds)
